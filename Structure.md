@@ -31,6 +31,19 @@ This section describes the file structure of the RESCORM boilerplate.
 | app/scorm/SCORM_Player.js | A JavaScript library for loading SCORM applications. |
 | app/scorm/imsmanifest_scorm12.xml | A template of a SCORM 1.2 XML Manifest. This template is used for packaging the React application into SCORM 1.2 packages. |
 | app/scorm/imsmanifest_scorm2004.xml | A template of a SCORM 2004 XML Manifest. This template is used for packaging the React application into SCORM 2004 packages. |
+| app/vendors | This folder contains useful libraries for the application. |
+| app/vendors/I18n.js | Library that provides internationalization (i18n) support. |
+| app/vendors/SCORM_API.js | Library that allows to stablish communication with SCORM 2004 and SCORM 1.2 compliant environments. |
+| app/vendors/SCORM_API_Wrapper.js | A wrapper for the SCORM_API.js library in order to facilitate its usage by the React application. |
+| app/vendors/Utils.js | A library with different utilities that can be used by the React application (e.g. a function to shuffle arrays). |
+| app/index.html | The index.html file of the React application. Available at http://localhost:8080/index.html. |
+| app/main.js | The main.js file of the React application. |
+| app/scorm12.html | This file provides a SCORM 1.2 compliant environment for testing the application. Available at http://localhost:8080/scorm12.html. |
+| app/scorm2004.html | This file provides a SCORM 2004 compliant environment for testing the application. Available at http://localhost:8080/scorm2004.html. |
+
+
+
+
 
 
 
