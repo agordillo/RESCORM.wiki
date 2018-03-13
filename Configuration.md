@@ -26,6 +26,7 @@ In the following table, all possible settings are described:
 | scorm[completion_threshold] | The completion status reported by SCORM will be "completed" when the progress measure is higher or equal than the completion threshold. Default value is 0. |
 | scorm[completion_attempt_threshold] | The completion status reported by SCORM will be "incomplete" when the progress measure is higher or equal than the completion attempt threshold but lower than the completion threshold. If the progress measure is lower than the completion attempt threshold, completion status reported by SCORM will be "not attempted". Default value is 0. |
 | scorm[score_threshold] | The success status reported by SCORM will be "passed" when the score is higher or equal than the score threshold. Otherwise, success status will be "failed". Default value is 0.5. |
+| n | This is a specific setting for the Quiz example included in the boilerplate. Is the (maximum) number of questions to be shown to the user. If not specified, all questions will be shown.  |
 
 <br>
 
