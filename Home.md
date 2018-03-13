@@ -1,0 +1,9 @@
+# RESCORM
+
+RESCORM is a boilerplate for creating SCORM-compliant React applications. The boilerplate provides several features including, among others, support for ECMAScript 6 and JSX, React 16.0.0, Redux and Redux-thunk, SCORM 1.2 and SCORM 2004 4th Editon, Webpack, SASS, and I18n.
+
+
+# Documentation  
+
+* [Installation](https://github.com/agordillo/scormapp-react-boilerplate)
+* [How to fork the boilerplate and sync the fork with the original repository](https://github.com/agordillo/scormapp-react-boilerplate)
