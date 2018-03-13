@@ -5,5 +5,5 @@ RESCORM is a boilerplate for creating SCORM-compliant React applications. The bo
 
 # Documentation  
 
-* [Installation](https://github.com/agordillo/scormapp-react-boilerplate)
+* [Installation](https://github.com/agordillo/RESCORM/wiki/Installation)
 * [How to fork the boilerplate and sync the fork with the original repository](https://github.com/agordillo/scormapp-react-boilerplate)
