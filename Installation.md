@@ -3,11 +3,8 @@
       * Ubuntu 14.04+
       * Internet connection 
 2. Install [node.js](https://nodejs.org/es/download/) and [git](https://git-scm.com/downloads).
-3. Open a new terminal, go to your working directory and clone this GitHub poject:
-    ```bash
-    git clone https://github.com/agordillo/scormapp-react-boilerplate
-    ```
-4. Go to the 'scormapp-react-boilerplate' folder that has been created.
+3. Fork this GitHub project, clone the fork in your working directory, and sync the fork with the original repository according to the instructions provided in [this guide](https://github.com/agordillo/RESCORM/wiki/How-to-fork-the-boilerplate-and-sync-the-fork-with-the-original-repository).
+4. Go to the 'RESCORM' folder that has been created in your working directory.
 5. Execute the following command to install all the project dependencies in the 'node_modules' folder:
     ```bash
     npm install
@@ -26,4 +23,5 @@
 8. Development server can be stopped by pressing 'Ctrl-C'.
 9. Configuration can be specified in the following files:  
     * app/config/config.js: Global configuration for the React application.  
-    * app/config/config_lms.js: Configuration for the SCORM environments. 
+    * app/config/config_lms.js: Configuration for the SCORM environments.
+10. Available commands are listed [here](https://github.com/agordillo/RESCORM/wiki/Available-commands). 
