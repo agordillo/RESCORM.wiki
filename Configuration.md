@@ -32,11 +32,29 @@ In the following table, all possible settings are described:
 
 # <a name="lms_config">Configuration of the SCORM-compliant environments: config_lms.js</a>
 
-This file contains two main blocks of settings: "scorm2004" and "scorm12". The settings inside the "scorm2004" block will be applied to the  SCORM 2004 compliant environment (http://localhost:8080/scorm2004.html) and the settings inside the "scorm12" block will be applied to the  SCORM 1.2 compliant environment (http://localhost:8080/scorm12.html).   
+This file contains two main blocks of settings: "scorm2004" and "scorm12". The settings inside the "scorm2004" block will be applied to the  SCORM 2004 compliant environment (http://localhost:8080/scorm2004.html) and the settings inside the "scorm12" block will be applied to the  SCORM 1.2 compliant environment (http://localhost:8080/scorm12.html). Furthermore, this file includes common keys for all environments.  
 
-In the following table, all possible settings are described:  
+In the following table, all general settings are described:  
 
 | Key           | Description |
 |:-------------|:-------------|
-| learner_preference | . |
-| learner_preference[_children] | . |
+| debug        | If true, debugging will be enabled. |
+| debug_scorm_player | If true (and debug is enabled), debugging of the SCORM Player (i.e. the application in charge of loading the SCORM application) will be enabled. |
+| scorm2004 | Settings for the SCORM 2004 environment. See table below. |
+| scorm12 | Settings for the SCORM 1.2 environment. See table below. |
+
+In the following table, all settings for the SCORM 2004 environment are described:  
+
+| Key           | Description |
+|:-------------|:-------------|
+| learner_preference | |
+| learner_preference[_children] | Field names of the learner profile provided by SCORM.  |
+| learner_preference[difficulty] | Value of the 'difficulty' field of the learner profile provided by SCORM. It has to be a value between 0 and 10 or the string 'random'.  |
+
+In the following table, all settings for the SCORM 1.2 environment are described:  
+
+| Key           | Description |
+|:-------------|:-------------|
+| student_preference | |
+| student_preference[_children] | Field names of the learner profile provided by SCORM.  |
+| student_preference[difficulty] | Value of the 'difficulty' field of the learner profile provided by SCORM. It has to be a value between 0 and 10 or the string 'random'.  |
