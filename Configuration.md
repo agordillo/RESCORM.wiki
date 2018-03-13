@@ -18,6 +18,14 @@ In the following table, all possible settings are described:
 | debug        | If true, debugging will be enabled. |
 | debug_scorm_api | If true (and debug is enabled), debugging of the SCORM API included in the application will be enabled. |
 | debug_scorm_api_window | If true (and debug_scorm_api is enabled), logs of the SCORM API included in the application will be shown in a window. |
+| available_locales | An array with the languages available in the application. For each supported language, an entry should be added to the config/locales.js file. |
+| locale | By default, language is obtained from URL params and browser settings (in that order of priority). This key allows to force a language for the application. The value assigned to this key should be contained in the array specified for the available_locales key. |
+| adaptive | If true, the application will be set up to be adaptive. For instance, the application will wait to load the content until the user profile has been received or until the SCORM connection fails. |
+| finish_screen | If true, the finish screen defined in the FinishScreen component will be shown when dispatching the finishApp action (i.e. when the tracking.finished field of the state is true). |
+| scorm |  |
+| scorm[completion_threshold] | The completion status reported by SCORM will be "completed" when the progress measure is higher or equal than the completion threshold. Default value is 0. |
+| scorm[completion_attempt_threshold] | The completion status reported by SCORM will be "incomplete" when the progress measure is higher or equal than the completion attempt threshold but lower than the completion threshold. If the progress measure is lower than the completion attempt threshold, completion status reported by SCORM will be "not attempted". Default value is 0. |
+| scorm[score_threshold] | The success status reported by SCORM will be "passed" when the score is higher or equal than the score threshold. Otherwise, success status will be "failed". Default value is 0.5. |
 
 <br>
 
