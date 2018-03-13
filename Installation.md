@@ -1,4 +1,4 @@
-## Installation
+## RESCORM Installation
 
 1. Previous requirements
     * A computer with:
