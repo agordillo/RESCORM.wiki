@@ -23,6 +23,17 @@ This section describes the file structure of the RESCORM boilerplate.
 | app/reducers | This file contains the actions and reducers of the React-Redux application. |
 | app/reducers/actions.jsx | This file defines the actions of the application. |
 | app/reducers/reducers.jsx | This file combines all the reducers of the application and defines its global state. |
-| app/reducers/_name_Reducer.jsx | This file defines the reducer called _name_. |
+| app/reducers/rnameReducer.jsx | This file defines the reducer called _rname_. |
+| app/scorm | This folder contains different resources for loading and generating SCORM applications. |
+| app/scorm/schemas | This folder contains all the required schemas to generate SCORM packages (versions 1.2 and 2004). |
+| app/scorm/Local_API_1484_11.js | An API that mimics connectivity with SCORM 2004 compliant environments. |
+| app/scorm/Local_API_SCORM_12.js | An API that mimics connectivity with SCORM 1.2 compliant environments. |
+| app/scorm/SCORM_Player.js | A JavaScript library for loading SCORM applications. |
+| app/scorm/imsmanifest_scorm12.xml | A template of a SCORM 1.2 XML Manifest. This template is used for packaging the React application into SCORM 1.2 packages. |
+| app/scorm/imsmanifest_scorm2004.xml | A template of a SCORM 2004 XML Manifest. This template is used for packaging the React application into SCORM 2004 packages. |
+
+
+
+
 
 
