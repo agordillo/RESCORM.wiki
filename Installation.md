@@ -1,5 +1,3 @@
-## RESCORM Installation
-
 1. Previous requirements
     * A computer with:
       * Ubuntu 14.04+
