@@ -17,7 +17,7 @@ if(SCORM_WRAPPER.isConnected()){
  //The app is not connected.
 }
 ```  
-If the _adaptive key_ of the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration) is _true_ (which is its default value), the React application will wait for the SCORM connection to be resolved (succesfully or unsuccessfully) before loading. Otherwise, the application will be loaded before the connection to SCORM be attempted.
+If the _adaptive key_ of the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration) is _true_ (which is its default value), the React application will wait for the SCORM connection to be resolved (succesfully or unsuccessfully) before loading its main content (i.e. the Quiz in the provided example). Otherwise, the application will load the content before the connection to SCORM be attempted.
 
 # Reported data  
 
