@@ -72,7 +72,7 @@ Once an objective has been created and added to the application, it can be acces
 
 ### 2. Accomplishment
 
-Secondly, **each time an objective is accomplished, the React application must dispatch the objectiveAccomplished action** indicating, if the objective has a defined score, its accomplished_score. Next,  it is shown as an example how the provided Quiz application dispatch the objectiveAccomplished actions when objectives are accomplished.  
+Secondly, **each time an objective is accomplished, the React application must dispatch the objectiveAccomplished action** indicating which objective has been accomplished and, if that objective has a defined score, its accomplished_score. Next,  it is shown as an example how the provided Quiz application dispatches the objectiveAccomplished actions when objectives are accomplished.  
 
 ```bash
   import { objectiveAccomplished } from './../reducers/actions';
