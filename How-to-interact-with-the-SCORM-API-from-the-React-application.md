@@ -21,7 +21,7 @@ If the _adaptive key_ of the [configuration file](https://github.com/agordillo/R
 
 # Reported data  
 
-From the React application, we can report the following data to the SCORM-compliant environment through the SCORM API:  
+From the React application, it is possible to report the following data to the SCORM-compliant environment through the SCORM API:  
 * **progress_measure**: It is a measure of the progress the learner has made towards completing the application (i.e. the educational resource). This parameter can take a value from 0 to 1. If the progress_measure is higher or equal than the completion_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the **completion status** reported by SCORM will be "completed". If the progress_measure is lower than the completion_threshold but higher than the completion_attempt_threshold defined in the configuration file, the completion status will be "incomplete". Otherwise, the completion status will be "not attempted".  
 * **score**: it is the learner score or grade for the application (i.e. for the educational resource). This parameter can take a value from 0 to 1. If the score is higher or equal than the score_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the success status reported by SCORM will be "passed". Otherwise, the success status will be "failed".  
 
@@ -62,7 +62,7 @@ componentDidMount(){
   }
 ``` 
 
-In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**. Note that in order to succesfully create an objective you only have to specify its identifier, progress measure and, optionally, its score.  
+In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**. Note that in order to succesfully create an objective it is only necessary to specify its identifier, progress measure and, optionally, its score.  
 
 Once an objective has been created and added to the application, it can be accessed as follows:   
 
@@ -113,7 +113,7 @@ Secondly, **each time an objective is accomplished, the React application must d
 
 The Quiz application creates a objective for each question of the quiz. Then, each time a question is answered by the user, it dispatches an **objectiveAccomplished action** in order to accomplish the objective associated to that question. The objectiveAccomplished action admits two parameters: objectiveId and accomplishedScore. The first parameter (objectiveId) is mandatory and should be the identifier of the objective to be accomplished. The second parameter (accomplishedScore) should be provided only if the objective has a defined score. It is recommended to calculate the accomplishedScore as a percentage of the score defined in the objective (as shown in the example).  
 
-It is possible to use an action created using the **redux-thunk middleware** for accomplishing objectives instead of using regular actions. Thereby, it will be able to dispatch other actions or execute any code after accomplishing an objective. In order to achieve this, we should import and use the **objectiveAccomplishedThunk action** as follows:  
+It is possible to use an action created using the **redux-thunk middleware** for accomplishing objectives instead of using regular actions. Thereby, it will be able to dispatch other actions or execute any code after accomplishing an objective. In order to achieve this, it is necessary to import and use the **objectiveAccomplishedThunk action** as follows:  
 
 ```bash
   import { objectiveAccomplishedThunk } from './../reducers/actions';
