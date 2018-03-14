@@ -5,10 +5,10 @@ The Quiz application provided as an example in the boilerplate has a Quiz compon
 ```bash
 <Quiz dispatch={this.props.dispatch} user_profile={this.props.user_profile} tracking={this.props.tracking} config={GLOBAL_CONFIG} I18n={I18n} quiz={SAMPLES.quiz_example}/>
 ``` 
-
-Next, each of the properties provided to this component is described:  
-   
-
+<br>
+Next, each of the properties provided to this component is described:   
+<br><br>   
+  
 | Property Name           | Description |
 |:-------------|:-------------|
 | dispatch        | The dispatcher is passed as a property in order to allow the components to dispatch actions on their own. |
@@ -16,6 +16,8 @@ Next, each of the properties provided to this component is described:
 | tracking | Tracking of the user. See <a href="#tracking">this table</a> for further details. |
 | config | The global config of the React application. See [this section](https://github.com/agordillo/RESCORM/wiki/Configuration) for further details. |
 | I18n | A module that provides internationalization (i18n) support. |
+
+<br>
 
 ### <a name="user_profile">User Profile</a>
 
@@ -26,6 +28,7 @@ Next, each of the properties provided to this component is described:
 | learner_preference | A hash with the preferences of the user. |
 | learner_preference[difficulty] | The difficulty preferred by the user. This parameter, if exists, should be a value from 0 to 10. |
 
+<br>
 
 ### <a name="tracking">Tracking</a>
 
