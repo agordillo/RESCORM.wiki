@@ -22,8 +22,8 @@ If the _adaptive key_ of the [configuration file](https://github.com/agordillo/R
 # Reported data  
 
 From the React application, we can report the following data to the SCORM-compliant environment through the SCORM API:  
-* **progress_measure**: It is a measure of the progress the learner has made towards completing the application. This parameter can take a value from 0 to 1. If the progress_measure is higher or equal than the completion_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the **completion status** reported by SCORM will be "completed". If the progress_measure is lower than the completion_threshold but higher than the completion_attempt_threshold defined in the configuration file, the completion status will be "incomplete". Otherwise, the completion status will be "not attempted".  
-* **score**: it is the learner score or grade for the application. This parameter can take a value from 0 to 1. If the score is higher or equal than the score_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the success status reported by SCORM will be "passed". Otherwise, the success status will be "failed".  
+* **progress_measure**: It is a measure of the progress the learner has made towards completing the application (i.e. the educational resource). This parameter can take a value from 0 to 1. If the progress_measure is higher or equal than the completion_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the **completion status** reported by SCORM will be "completed". If the progress_measure is lower than the completion_threshold but higher than the completion_attempt_threshold defined in the configuration file, the completion status will be "incomplete". Otherwise, the completion status will be "not attempted".  
+* **score**: it is the learner score or grade for the application (i.e. for the educational resource). This parameter can take a value from 0 to 1. If the score is higher or equal than the score_threshold defined in the [configuration file](https://github.com/agordillo/RESCORM/wiki/Configuration), the success status reported by SCORM will be "passed". Otherwise, the success status will be "failed".  
 
 # Objectives  
 
@@ -31,11 +31,11 @@ In order to report a progress_measure or a score through the SCORM API, the Reac
 
 | Filed Name           | Description |
 |:-------------|:-------------|
-| id        | Unique identifier. |
-| accomplished | False if the objective has been accomplished, true otherwise. |
-| progress_measure | The progress_measure that this objective represents in the whole application. It should be a value from 0 to 1. |
-| score | The score that this objective represents in the whole application. It should be a value from 0 to 1. |
-| accomplished_score | The score achieved when the objective was accomplished. It should be a value higher than 0 but lower than score.  |
+| id        | Unique identifier. It can be a number or a string. Default value is an automatically generated number. |
+| accomplished | False if the objective has been accomplished, true otherwise. Default value is false. |
+| progress_measure | The progress_measure that this objective represents with respect to the whole application. It should be a value from 0 to 1. Default value is 0. |
+| score | The score that this objective represents with respect to the whole application. It should be null or a value from 0 to 1. Default value is null. |
+| accomplished_score | The score achieved when the objective was accomplished. It should be null or a value higher than 0 but lower than score. Default value is null. |
 
 
 # Using objectives  
@@ -60,5 +60,7 @@ componentDidMount(){
   }
 ``` 
 
-In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**.
+In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**.  
+
+Note that in order to create an objective you only have to specify its identifier, progress measure and, optionally, its score.
 
