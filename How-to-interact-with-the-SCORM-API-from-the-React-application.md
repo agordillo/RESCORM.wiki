@@ -105,7 +105,29 @@ Secondly, **each time an objective is accomplished, the React application must d
   }
 ```
 
-The Quiz application creates a objective for each question of the quiz. Then, each time a question is answered by the user, it dispatches an **objectiveAccomplished action** in order to accomplish the objective associated to that question. The objectiveAccomplished action admits two parameters: objectiveId and accomplishedScore. The first parameter (objectiveId) is mandatory and should be the identifier of the objective to be accomplished. The second parameter (accomplishedScore) should be provided only if the objective has a defined score. It is recommended to calculate the accomplishedScore as a percentage of the score defined in the objective (as shown in the example).
+The Quiz application creates a objective for each question of the quiz. Then, each time a question is answered by the user, it dispatches an **objectiveAccomplished action** in order to accomplish the objective associated to that question. The objectiveAccomplished action admits two parameters: objectiveId and accomplishedScore. The first parameter (objectiveId) is mandatory and should be the identifier of the objective to be accomplished. The second parameter (accomplishedScore) should be provided only if the objective has a defined score. It is recommended to calculate the accomplishedScore as a percentage of the score defined in the objective (as shown in the example).  
+
+It is possible to use an action created using the **redux-thunk middleware** for accomplishing objectives instead of using regular actions. Thereby, it will be able to dispatch other actions or execute any code after accomplishing an objective. In order to achieve this, we should import and use the **objectiveAccomplishedThunk action** as follows:  
+
+```bash
+  import { objectiveAccomplishedThunk } from './../reducers/actions';
+  
+  [...]
+
+  onAnswerQuestion(){
+    [...]
+
+    // Send data via SCORM
+    let objective = this.props.objective;
+    this.props.dispatch(objectiveAccomplishedThunk(objective.id, objective.score * scorePercentage));
+
+    [...]
+  }
+```
+
+  
+
+
 
 
   
