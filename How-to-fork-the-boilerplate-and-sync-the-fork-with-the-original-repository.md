@@ -30,7 +30,7 @@ From https://github.com/agordillo/RESCORM
 [new branch]      master     -> upstream/master  
 [new branch]      otherBranch -> upstream/otherBranch
 ```  
-Now, we have all the updates in upstream/#{branchName}.  
+Now, you have all the updates in upstream/#{branchName}.  
 The stable version is in **upstream/master**.
 
 2. Go to your local master branch (if you are not)  
