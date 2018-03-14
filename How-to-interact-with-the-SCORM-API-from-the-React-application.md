@@ -64,6 +64,12 @@ componentDidMount(){
 
 In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**. Note that in order to succesfully create an objective you only have to specify its identifier, progress measure and, optionally, its score.  
 
+Once an objective has been created and added to the application, it can be accessed as follows:   
+
+```bash
+  let objective = this.props.tracking.objectives[objectiveId];
+```
+
 ### 2. Accomplishment
 
 Secondly, **each time an objective is accomplished, the React application must dispatch the objectiveAccomplished action** indicating, if the objective has a defined score, its accomplished_score. Next,  it is shown as an example how the provided Quiz application dispatch the objectiveAccomplished actions when objectives are accomplished.  
@@ -126,7 +132,18 @@ It is possible to use an action created using the **redux-thunk middleware** for
 ```
 
   
+### 3. Reset
 
+The boilerplate also provides an action called **resetObjectives** that allows to reset all added objectives in order to restart the application. Next, it is shown as an example how the provided Quiz application uses this action to reset the quiz:  
+
+```bash
+  onResetQuiz(){
+    this.setState({current_question_index:1});
+    this.props.dispatch(resetObjectives());
+  }
+```
+
+Basically, first it resets its own state and then it dispatches the resetObjectives action.
 
 
 
