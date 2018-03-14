@@ -42,7 +42,9 @@ In order to report a progress_measure or a score through the SCORM API, the Reac
 
 The RESCORM boilerplate includes a working example of a Quiz in app/components/Quiz.jsx. This example illustrates how to use and manage objectives.  
 
-1. First, the objectives should be created and registrated in the application. It is recommended to do this in the componentDidMount function:  
+### 1. Creation and registration
+
+Firstly, the **objectives should be created and registrated in the application**. It is recommended to do this in the componentDidMount function of the React component:  
 
 ```bash
 import { addObjectives } from './../reducers/actions';
@@ -60,7 +62,52 @@ componentDidMount(){
   }
 ``` 
 
-In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**.  
+In this example, an objective is created for each question of the quiz. Each of these objectives has the same progress_measure and score. **The sum of the progress measures of all objectives of an application should be 1**. Similarly, **if the application has at least one objective with a score, the sum of the scores of all objectives should be 1**. Note that in order to succesfully create an objective you only have to specify its identifier, progress measure and, optionally, its score.  
 
-Note that in order to create an objective you only have to specify its identifier, progress measure and, optionally, its score.
+### 2. Accomplishment
+
+Secondly, **each time an objective is accomplished, the React application must dispatch the objectiveAccomplished action** indicating, if the objective has a defined score, its accomplished_score. Next,  it is shown as an example how the provided Quiz application dispatch the objectiveAccomplished actions when objectives are accomplished.  
+
+```bash
+  import { objectiveAccomplished } from './../reducers/actions';
+  
+  [...]
+
+  onAnswerQuestion(){
+    // Calculate score
+    let nChoices = this.props.question.choices.length;
+    let correctAnswers = 0;
+    let incorrectAnswers = 0;
+    let blankAnswers = 0;
+
+    for(let i = 0; i < nChoices; i++){
+      let choice = this.props.question.choices[i];
+      if(this.state.selected_choices_ids.indexOf(choice.id) !== -1){
+        // Answered choice
+        if(choice.answer === true){
+          correctAnswers += 1;
+        } else {
+          incorrectAnswers += 1;
+        }
+      } else {
+        blankAnswers += 1;
+      }
+    }
+    let scorePercentage = Math.max(0, (correctAnswers - incorrectAnswers) / 
+    this.props.question.choices.filter(function(c){return c.answer === true;}).length);
+
+    // Send data via SCORM
+    let objective = this.props.objective;
+    this.props.dispatch(objectiveAccomplished(objective.id, objective.score * scorePercentage));
+
+    // Mark question as answered
+    this.setState({answered:true});
+  }
+```
+
+The Quiz application creates a objective for each question of the quiz. Then, each time a question is answered by the user, it dispatches an **objectiveAccomplished action** in order to accomplish the objective associated to that question. The objectiveAccomplished action admits two parameters: objectiveId and accomplishedScore. The first parameter (objectiveId) is mandatory and should be the identifier of the objective to be accomplished. The second parameter (accomplishedScore) should be provided only if the objective has a defined score. It is recommended to calculate the accomplishedScore as a percentage of the score defined in the objective (as shown in the example).
+
+
+  
+
 
