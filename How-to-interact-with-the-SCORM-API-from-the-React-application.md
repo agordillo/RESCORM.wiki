@@ -134,7 +134,7 @@ It is possible to use an action created using the **redux-thunk middleware** for
   
 ### 3. Reset
 
-The boilerplate also provides an action called **resetObjectives** that allows to reset all added objectives in order to restart the application. Next, it is shown as an example how the provided Quiz application uses this action to reset the quiz:  
+The RESCORM boilerplate also provides an action called **resetObjectives** that allows to reset all added objectives in order to restart the application. Next, it is shown as an example how the provided Quiz application uses this action to reset the quiz:  
 
 ```bash
   onResetQuiz(){
