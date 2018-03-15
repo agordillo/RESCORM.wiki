@@ -32,7 +32,7 @@ In order to report a progress_measure or a score through the SCORM API, the Reac
 | Filed Name           | Description |
 |:-------------|:-------------|
 | id        | Unique identifier. It can be a number or a string. Default value is an automatically generated number. |
-| accomplished | False if the objective has been accomplished, true otherwise. Default value is false. |
+| accomplished | True if the objective has been accomplished, false otherwise. Default value is false. |
 | progress_measure | The progress_measure that this objective represents with respect to the whole application. It should be a value from 0 to 1. Default value is 0. |
 | score | The score that this objective represents with respect to the whole application. It should be null or a value from 0 to 1. Default value is null. |
 | accomplished_score | The score achieved when the objective was accomplished. It should be null or a value higher than 0 but lower than score. Default value is null. |
