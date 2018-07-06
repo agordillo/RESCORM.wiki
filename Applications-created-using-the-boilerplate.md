@@ -1,6 +1,6 @@
 This page lists applications that have been created using the RESCORM boilerplate.
 
-* [Map Game](https://github.com/sonsoleslp/map-rescorm)
+* [Map Quiz](https://github.com/sonsoleslp/map-rescorm)
 * [Password Strength Checker](https://github.com/ebarra/webapp_password_strength_checker)
 * [Math Quiz](https://github.com/javierchamorro/MathQuiz)
 * [Periodic Table](https://github.com/antonio-lazaro/periodic-table)
