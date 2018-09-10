@@ -6,5 +6,5 @@ This page lists applications that have been created using the RESCORM boilerplat
 * [Periodic Table](https://github.com/antonio-lazaro/periodic-table)
 * [Moodle XML Quiz](https://github.com/oscarsr96/TFG)
 * [Basketball Test](https://github.com/javiersr1996/RESCORM)
-* [True/False Game](https://github.com/ging/true_false_game_react)
+* [True/False Gamemaker](https://github.com/ging/true_false_game_react)
 * [Trivial](https://github.com/DAVIDPAZCASTRO/TFG)
