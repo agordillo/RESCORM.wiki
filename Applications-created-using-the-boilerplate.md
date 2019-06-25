@@ -9,3 +9,4 @@ This page lists applications that have been created using the RESCORM boilerplat
 * [True/False Gamemaker](https://github.com/ging/true_false_game_react)
 * [Phishing game](https://github.com/carloscse/TFG)
 * [Trivial](https://github.com/DAVIDPAZCASTRO/TFG)
+* [Recycling Quiz](https://github.com/diegostewart/RESCORM)
